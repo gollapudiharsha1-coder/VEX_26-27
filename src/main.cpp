@@ -1,10 +1,10 @@
 #include "main.h"
 #include "lemlib/api.hpp" // IWYU pragma: keep
-#include "TitanReset/TitanReset.hpp"
+// #include "TitanReset/TitanReset.hpp"
 #include "TitanReset/TRChassis.hpp"
 #include "TitanReset/TRSensor.hpp"
 #include "TitanReset/TRTypes.hpp"
-#include "TitanReset/TRConstants.hpp"
+// #include "TitanReset/TRConstants.hpp"
 #include "lemlib/chassis/chassis.hpp"
 #include "titanselect/titanselect.hpp"
 #include "TitanSelect.cpp"
