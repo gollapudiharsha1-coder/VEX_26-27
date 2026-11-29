@@ -6,8 +6,9 @@
 #include "TitanReset/TRTypes.hpp"
 // #include "TitanReset/TRConstants.hpp"
 #include "lemlib/chassis/chassis.hpp"
+#include "pros/misc.h"
 #include "titanselect/titanselect.hpp"
-#include "TitanSelect.cpp"
+#include "TitanSelect.hpp"
 
 // controller
 pros::Controller controller(pros::E_CONTROLLER_MASTER);
@@ -222,50 +223,25 @@ void opcontrol() {
         int rightX = controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X);
         // move the chassis with curvature drive
         chassis.arcade(leftY, rightX);
-			//intake functions
-		
-		if(controller.get_digital(DIGITAL_L1)) {  // If L1 is pressed
-			intake.move(127);
-			claw.move(127);                 // Intake motor moves forward at full speed
-		} else if(controller.get_digital(DIGITAL_L2)) {  // If L2 is pressed
-			intake.move(-127);
-			claw.move(-127);                // Intake motor moves backward at full speed
-		} else {
-			intake.move(0);
-			claw.move(0);                   // Intake motor stops moving
-		}
-		
-		//scoring funcitions
-		
-		if(controller.get_digital(DIGITAL_Y)) {  // If Y is pressed
-			claw.move(-127);    
-			claw_rotator.move_absolute(45, 127);         // Lift motor group moves forward at full speed    
-		} else {
-			claw.move(0);  
-			claw_rotator.move_absolute(0, 127);             // Lift motor group stops moving
-		}
-		
-		//claw functions
-		
-		if(controller.get_digital_new_press(DIGITAL_X)) {  // If X is newly pressed
-			if(claw_rotation_state==false) {  // If the claw is not rotated
-				claw_rotator.move_absolute(90, 127);  // Rotate the claw to 90 degrees at full speed
-				claw_rotation_state = true;            // Update the state to indicate the claw is rotated
-			} else {  // If the claw is already rotated
-				claw_rotator.move_absolute(0, 127);   // Rotate the claw back to 0 degrees at full speed
-				claw_rotation_state = false;           // Update the state to indicate the claw is not rotated
-			}
-		}
 
-		// Lift functions
-		
-		if(controller.get_digital(DIGITAL_R1)) {
-			lift_mg.move(127);  // Lift motor moves forward at full speed
-		} else if(controller.get_digital(DIGITAL_R2)) {
-			lift_mg.move(-127);  // Lift motor moves backward at full speed
-		} else {
-			lift_mg.move(0);  // Lift motor stops moving
-		}
+        // Testing Claw
+        if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_A)) {
+            claw.move(127);
+        } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_B)) {
+            claw.move(-127);
+        } else {
+            claw.move(0);
+        }
+        // Testing Claw Rotator
+        if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_L1)) {
+            if(!claw_rotation_state == true) {
+                claw_rotator.move_absolute(100, 127); // replace 100 with a tested value later
+                claw_rotation_state = true;
+            } else {
+                claw_rotator.move_absolute(0, -127); // replace 0 with a tested value later
+                claw_rotation_state = false;
+            }
+        }
         // delay to save resources
         pros::delay(10);
     }
