@@ -18,7 +18,7 @@ pros::Controller controller(pros::E_CONTROLLER_MASTER);
 pros::MotorGroup leftMotors({-1, -2},
                             pros::MotorGearset::blue); // left motor group - ports 3 (reversed), 4, 
 pros::MotorGroup rightMotors({9, 10}, pros::MotorGearset::blue); // right motor group - ports 6, 7, 
-pros::MotorGroup lift_mg({1, -2}, pros::MotorGearset::blue); // lift motor group - ports 6, 7
+pros::MotorGroup lift_mg({5, -6}, pros::MotorGearset::blue); // lift motor group - ports 6, 7
 
 // individual motors
 pros::Motor intake(4, pros::MotorGearset::blue);
@@ -32,7 +32,7 @@ pros::Motor claw_rotator(12, pros::MotorGearset::green);
  * Y is your perpendicular offset
  * P is the port of your sensor
  */
-tr_sensor north({0.949, -6.789}, 10);
+tr_sensor north({0.949, -6.789}, 3);
 
 /**
  * East sensor
@@ -40,7 +40,7 @@ tr_sensor north({0.949, -6.789}, 10);
  * Y is your perpendicular offset
  * P is the port of your sensor
  */
-tr_sensor east({5.912, -0.394}, 11);
+tr_sensor east({5.912, -0.394}, 7);
 
 /**
  * South sensor
@@ -48,7 +48,7 @@ tr_sensor east({5.912, -0.394}, 11);
  * Y is your perpendicular offset
  * P is the port of your sensor
  */
-tr_sensor south({-0.978, 6.349}, 12);
+tr_sensor south({-0.978, 6.349}, 11);
 
 /**
  * West sensor
@@ -61,7 +61,7 @@ tr_sensor west({-7.403, 1.347}, 13);
 
 
 // Inertial Sensor on port 10
-pros::Imu imu(10);
+pros::Imu imu(14);
 
 // DSR Titan Reset Chassis
 extern lemlib::Chassis chassis;
@@ -80,7 +80,7 @@ tr_chassis dsr_system(&chassis, {&north, &east, &south, &west}, tr_fields::plast
 // horizontal tracking wheel encoder. Rotation sensor, port 20, not reversed
 pros::Rotation horizontalEnc(20);
 // vertical tracking wheel encoder. Rotation sensor, port 11, reversed
-pros::Rotation verticalEnc(-11);
+pros::Rotation verticalEnc(15);
 // horizontal tracking wheel. 2.75" diameter, 5.75" offset, back of the robot (negative)
 lemlib::TrackingWheel horizontal(&horizontalEnc, lemlib::Omniwheel::NEW_2, -0.53);
 // vertical tracking wheel. 2.75" diameter, 2.5" offset, left of the robot (negative)
