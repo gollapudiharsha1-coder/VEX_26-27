@@ -15,13 +15,13 @@ pros::Controller controller(pros::E_CONTROLLER_MASTER);
 
 // motor groups
 
-pros::MotorGroup leftMotors({-5, 4},
+pros::MotorGroup leftMotors({-1, -2},
                             pros::MotorGearset::blue); // left motor group - ports 3 (reversed), 4, 
-pros::MotorGroup rightMotors({6, -9}, pros::MotorGearset::blue); // right motor group - ports 6, 7, 
+pros::MotorGroup rightMotors({9, 10}, pros::MotorGearset::blue); // right motor group - ports 6, 7, 
 pros::MotorGroup lift_mg({1, -2}, pros::MotorGearset::blue); // lift motor group - ports 6, 7
 
 // individual motors
-pros::Motor intake(3, pros::MotorGearset::blue);
+pros::Motor intake(4, pros::MotorGearset::blue);
 pros::Motor claw(8, pros::MotorGearset::green);
 pros::Motor claw_rotator(12, pros::MotorGearset::green);
 
@@ -224,7 +224,7 @@ void opcontrol() {
         // move the chassis with curvature drive
         chassis.arcade(leftY, rightX);
 
-        // Testing Claw
+        // Claw
         if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_A)) {
             claw.move(127);
         } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_B)) {
@@ -232,7 +232,9 @@ void opcontrol() {
         } else {
             claw.move(0);
         }
-        // Testing Claw Rotator
+
+
+        // Claw Rotator
         if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_L1)) {
             if(!claw_rotation_state == true) {
                 claw_rotator.move_absolute(100, 127); // replace 100 with a tested value later
@@ -242,6 +244,16 @@ void opcontrol() {
                 claw_rotation_state = false;
             }
         }
+
+        // Intake
+        if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
+            intake.move(127);
+        } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
+            intake.move(-127);
+        } else {
+            intake.move(0);
+        }
+
         // delay to save resources
         pros::delay(10);
     }
