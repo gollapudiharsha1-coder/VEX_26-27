@@ -254,6 +254,13 @@ void opcontrol() {
             cascade.move(0);
         }
         
+        //toggle controls
+        if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_UP)) {
+            intake.move(10);
+        } else {
+            intake.move(0);
+        }
+
         // Intake
         if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
             intake.move(127);
