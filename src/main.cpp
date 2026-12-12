@@ -18,7 +18,7 @@ pros::Controller controller(pros::E_CONTROLLER_MASTER);
 pros::MotorGroup leftMotors({-1, -2},
                             pros::MotorGearset::blue); // left motor group - ports 3 (reversed), 4, 
 pros::MotorGroup rightMotors({9, 10}, pros::MotorGearset::blue); // right motor group - ports 6, 7, 
-pros::MotorGroup lift_mg({5, -6}, pros::MotorGearset::blue); // lift motor group - ports 6, 7
+pros::MotorGroup cascade({5, -6}, pros::MotorGearset::blue); // lift motor group - ports 6, 7
 
 // individual motors
 pros::Motor intake(4, pros::MotorGearset::blue);
@@ -245,6 +245,15 @@ void opcontrol() {
             }
         }
 
+        //cascade
+        if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1))  {
+            cascade.move(127);
+        } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2))  {
+            cascade.move(-127);
+        } else {
+            cascade.move(0);
+        }
+        
         // Intake
         if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
             intake.move(127);
