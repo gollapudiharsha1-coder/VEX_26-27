@@ -230,7 +230,7 @@ void opcontrol() {
         } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_B)) {
             claw.move(-127);
         } else {
-            claw.move(0);
+            claw.move(pros::E_MOTOR_BRAKE_HOLD);
         }
 
 
@@ -251,7 +251,7 @@ void opcontrol() {
         } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2))  {
             cascade.move(-127);
         } else {
-            cascade.move(0);
+            cascade.move(pros::E_MOTOR_BRAKE_HOLD);
         }
         
         //toggle controls
@@ -264,10 +264,12 @@ void opcontrol() {
         // Intake
         if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
             intake.move(127);
+            claw.move(127);
         } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
             intake.move(-127);
         } else {
             intake.move(0);
+            claw.move(pros::E_MOTOR_BRAKE_HOLD);
         }
 
         // delay to save resources
