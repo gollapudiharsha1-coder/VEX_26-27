@@ -78,3 +78,9 @@ void opcontrol(void);
 #endif
 
 #endif  // _PROS_MAIN_H_
+extern pros::MotorGroup cascade;
+extern pros::MotorGroup leftMotors;
+extern pros::MotorGroup rightMotors;   
+extern pros::Motor intake;
+extern pros::Motor claw;
+extern pros::Motor claw_rotator;

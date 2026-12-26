@@ -172,6 +172,7 @@ void updateCoordinates(lv_timer_t* timer) {
 void initialize() {
     // Calibrate LemLib
     chassis.calibrate();
+    claw_rotator.set_zero_position(0);
 
     // Display TitanSelect
     ts::selector::get()->display();
@@ -237,7 +238,7 @@ void opcontrol() {
         // Claw Rotator
         if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_L1)) {
             if(!claw_rotation_state == true) {
-                claw_rotator.move_absolute(100, 127); // replace 100 with a tested value later
+                claw_rotator.move_absolute(420, 127); // replace 100 with a tested value later
                 claw_rotation_state = true;
             } else {
                 claw_rotator.move_absolute(0, -127); // replace 0 with a tested value later

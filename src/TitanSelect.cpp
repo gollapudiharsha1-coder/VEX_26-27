@@ -2,10 +2,18 @@
 #include "titanselect/titanselect.hpp"
 #include "lemlib/api.hpp" // IWYU pragma: keep
 extern lemlib::Chassis chassis;
+#include "TitanReset/TitanReset.hpp"
+extern tr_chassis dsr_system;
 
 void red_left_auton()
 {
-	//Some super cool auton code.
+dsr_system.perform_dsr_init(tr_quadrant::NEG_NEG, 90);
+claw_rotator.set_zero_position(0);
+claw.move(127);
+claw_rotator.move_absolute(330, 127);
+chassis.moveToPose(-51, -17, 150, 10000);
+claw.move(-127);
+
 }
 
 void blue_right_auton()
