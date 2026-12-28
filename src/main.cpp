@@ -245,6 +245,7 @@ void opcontrol() {
             }
             claw_rotator.move_absolute(330, 127);
             claw_rotation_state = true;
+        }
 
         // Claw Rotator
         if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B)) {
