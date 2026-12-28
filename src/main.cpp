@@ -226,18 +226,29 @@ void opcontrol() {
         chassis.arcade(leftY, rightX);
 
         // Claw
-        if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_A)) {
+        if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
             claw.move(127);
-        } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_B)) {
+        } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
             claw.move(-127);
         } else {
             claw.move(pros::E_MOTOR_BRAKE_HOLD);
         }
 
+        // claw rotator scoring position
+        if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_Y)) {
+            if (!claw_rotation_state == false) {
+                claw_rotator.move_absolute(330, 127); 
+                claw_rotation_state = true;
+            } else {
+                claw_rotator.move_absolute(0, -127); 
+                claw_rotation_state = false;
+            }
+            claw_rotator.move_absolute(330, 127);
+            claw_rotation_state = true;
 
         // Claw Rotator
-        if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_L1)) {
-            if(!claw_rotation_state == true) {
+        if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B)) {
+            if(!claw_rotation_state == false) {
                 claw_rotator.move_absolute(420, 127); // replace 100 with a tested value later
                 claw_rotation_state = true;
             } else {
@@ -247,26 +258,26 @@ void opcontrol() {
         }
 
         //cascade
-        if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1))  {
+        if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2))  {
             cascade.move(127);
-        } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2))  {
+        } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1))  {
             cascade.move(-127);
         } else {
             cascade.move(pros::E_MOTOR_BRAKE_HOLD);
         }
         
         //toggle controls
-        if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_UP)) {
+        if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_DOWN)) {
             intake.move(10);
         } else {
             intake.move(0);
         }
 
         // Intake
-        if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
+        if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_A)) {
             intake.move(127);
             claw.move(127);
-        } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
+        } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_LEFT)) {
             intake.move(-127);
         } else {
             intake.move(0);
