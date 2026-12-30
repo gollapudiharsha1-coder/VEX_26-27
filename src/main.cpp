@@ -268,7 +268,7 @@ void opcontrol() {
         
         //toggle controls
         if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_DOWN)) {
-            intake.move(10);
+            intake.move(50);
         } else {
             intake.move(0);
         }
@@ -279,6 +279,7 @@ void opcontrol() {
             claw.move(127);
         } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_LEFT)) {
             intake.move(-127);
+            claw.move(-127);
         } else {
             intake.move(0);
             claw.move(pros::E_MOTOR_BRAKE_HOLD);
