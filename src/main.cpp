@@ -23,7 +23,7 @@ pros::MotorGroup cascade({5, -6}, pros::MotorGearset::blue); // lift motor group
 // individual motors
 pros::Motor intake(4, pros::MotorGearset::blue);
 pros::Motor claw(8, pros::MotorGearset::green);
-pros::Motor claw_rotator(12, pros::MotorGearset::green);
+pros::Motor claw_rotator(-12, pros::MotorGearset::green);
 
 // DSR Titan Reset Lib Sensors
 /**
@@ -237,10 +237,10 @@ void opcontrol() {
         // claw rotator scoring position
         if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_Y)) {
             if (!claw_rotation_state == false) {
-                claw_rotator.move_absolute(330, -127); 
+                claw_rotator.move_absolute(330, 127); 
                 claw_rotation_state = true;
             } else {
-                claw_rotator.move_absolute(0, 127); 
+                claw_rotator.move_absolute(0, -127); 
                 claw_rotation_state = false;
             }
             
@@ -252,7 +252,7 @@ void opcontrol() {
                 claw_rotator.move_absolute(420, 127); // replace 100 with a tested value later
                 claw_rotation_state = true;
             } else {
-                claw_rotator.move_absolute(0, 127); // replace 0 with a tested value later
+                claw_rotator.move_absolute(0, -127); // replace 0 with a tested value later
                 claw_rotation_state = false;
             }
         }
