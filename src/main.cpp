@@ -153,10 +153,10 @@ void updateCoordinates(lv_timer_t* timer) {
     // Update the LVGL label
     lv_label_set_text_fmt(
         poseLabel,
-        "X: %.2f | Y: %.2f | Theta: %.2f",
-        pose.x,
-        pose.y,
-        pose.theta
+        "X: %.2f, | Y: %.2f | Theta: %.2f",
+        chassis.getPose().x,
+        chassis.getPose().y,
+        chassis.getPose().theta
     );
 }
 
