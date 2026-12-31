@@ -21,9 +21,8 @@ pros::MotorGroup rightMotors({9, 10}, pros::MotorGearset::blue); // right motor 
 pros::MotorGroup cascade({5, -6}, pros::MotorGearset::blue); // lift motor group - ports 6, 7
 
 // individual motors
-pros::Motor intake(4, pros::MotorGearset::blue);
-pros::Motor claw(8, pros::MotorGearset::green);
-pros::Motor claw_rotator(-12, pros::MotorGearset::green);
+pros::Motor toggle(4, pros::MotorGearset::green);
+pros::Motor claw(-8, pros::MotorGearset::green);
 
 // DSR Titan Reset Lib Sensors
 /**
@@ -231,30 +230,7 @@ void opcontrol() {
         } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
             claw.move(-127);
         } else {
-            claw.move(pros::E_MOTOR_BRAKE_HOLD);
-        }
-
-        // claw rotator scoring position
-        if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_Y)) {
-            if (!claw_rotation_state == false) {
-                claw_rotator.move_absolute(330, 127); 
-                claw_rotation_state = true;
-            } else {
-                claw_rotator.move_absolute(0, -127); 
-                claw_rotation_state = false;
-            }
-            
-        }
-
-        // Claw Rotator
-        if (controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B)) {
-            if(!claw_rotation_state == false) {
-                claw_rotator.move_absolute(420, 127); // replace 100 with a tested value later
-                claw_rotation_state = true;
-            } else {
-                claw_rotator.move_absolute(0, -127); // replace 0 with a tested value later
-                claw_rotation_state = false;
-            }
+            claw.move(0);
         }
 
         //cascade
@@ -266,23 +242,14 @@ void opcontrol() {
             cascade.move(pros::E_MOTOR_BRAKE_HOLD);
         }
         
-        //toggle controls
-        if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_DOWN)) {
-            intake.move(50);
-        } else {
-            intake.move(0);
-        }
 
-        // Intake
+        // toggle
         if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_A)) {
-            intake.move(127);
-            claw.move(127);
+            toggle.move(127);
         } else if (controller.get_digital(pros::E_CONTROLLER_DIGITAL_LEFT)) {
-            intake.move(-127);
-            claw.move(-127);
+            toggle.move(-127);
         } else {
-            intake.move(0);
-            claw.move(pros::E_MOTOR_BRAKE_HOLD);
+            toggle.move(0);
         }
 
         // delay to save resources
